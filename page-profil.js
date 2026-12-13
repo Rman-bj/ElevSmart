@@ -3,6 +3,8 @@ import { doc, getDoc, setDoc, deleteDoc, collection, query, where, getDocs, getC
 import { $, esc, su, state, toast } from "./ui.js";
 import { card, bindCards, previews } from "./card.js";
 import { endSession } from "./security.js";
+const SITE=location.origin+location.pathname,MSG="Rejoins-moi sur ElevSmart, l'appli pour partager et télécharger les épreuves : "+SITE;
+const inviteBlock=`<div class="inv"><p class="by">Inviter des amis</p><div class="acts"><button class="btn sm" data-sh="wa">WhatsApp</button><button class="btn sm ghost" data-sh="fb">Facebook</button><button class="btn sm ghost" data-sh="cp">Copier le lien</button></div></div>`;
 export async function profilPage(root,uid){
   if(!uid||uid==="me")uid=state.user.uid;
   root.innerHTML='<p class="empty">Chargement…</p>';
@@ -16,7 +18,7 @@ export async function profilPage(root,uid){
   const draw=()=>{
     $("#top").innerHTML=`<div class="card c">${av}<h2>${esc(p.first)} ${p.verified?'<span class="vf">✓ Prof Vérifié</span>':""}</h2><p class="by">${esc(p.etab)}</p>
     <p class="cnt" title="Épreuves publiées">📚 <b>${n}</b> <button class="lk" id="voir">Voir</button></p>
-    ${mine?"":`<button class="btn sm ${friend?"ghost":""}" id="fr">${friend?"Ami ✓":"Ajouter en ami"}</button>`}</div>${mine?`${window.__ip?'<button class="lo" id="ins">Installer l\'appli</button>':""}<button class="lo" id="lo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Se déconnecter</button>`:""}`;
+    ${mine?"":`<button class="btn sm ${friend?"ghost":""}" id="fr">${friend?"Ami ✓":"Ajouter en ami"}</button>`}</div>${inviteBlock}${mine?`${window.__ip?'<button class="lo" id="ins">Installer l\'appli</button>':""}<button class="lo" id="lo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Se déconnecter</button>`:""}`;
   };
   draw();bindCards($("#mine"),()=>list||[]);
   $("#top").onclick=async ev=>{const id=ev.target.id;
@@ -25,6 +27,10 @@ export async function profilPage(root,uid){
       const r=await getDocs(query(collection(db,"epreuves"),where("authorId","==",uid)));
       list=r.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
       m.innerHTML=list.length?list.map(e=>card(e)).join(""):'<p class="empty">Aucune épreuve publiée.</p>';previews(m)}
+    const sh=ev.target.closest("[data-sh]")?.dataset.sh;
+    if(sh==="wa")return void window.open("https://wa.me/?text="+encodeURIComponent(MSG));
+    if(sh==="fb")return void window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(SITE));
+    if(sh==="cp"){navigator.clipboard?.writeText(SITE).then(()=>toast("Lien copié")).catch(()=>toast(SITE));return}
     if(id==="lo"||ev.target.closest("#lo"))return void endSession();
     if(id==="ins"){const e=window.__ip;window.__ip=null;e?.prompt();draw();return}
     if(id==="fr"){try{

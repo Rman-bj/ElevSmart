@@ -10,6 +10,7 @@ export async function homePage(root){
   <select id="fk">${opts(CLASSES,"Classe")}</select></div><div id="list"><p class="empty">Chargement…</p></div>`;
   const s=await getDocs(query(collection(db,"epreuves"),orderBy("createdAt","desc"),limit(200)));
   const all=s.docs.map(d=>({id:d.id,...d.data()}));
+  for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
   $("#fc").innerHTML+=[...new Set(all.map(cegOf).filter(Boolean))].sort().map(c=>`<option>${esc(c)}</option>`).join("");
   const draw=()=>{const q=$("#q").value.trim().toLowerCase(),c=$("#fc").value,k=$("#fk").value;
     const r=all.filter(e=>(!mat||e.matiere===mat)&&(!c||cegOf(e)===c)&&(!k||e.authorClasse===k)&&(!q||(e.authorType==="prof"&&(e.authorShort||"").toLowerCase().includes(q))));

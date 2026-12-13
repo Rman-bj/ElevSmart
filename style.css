@@ -57,3 +57,9 @@ textarea{min-height:70px}input[type=checkbox]{width:auto;margin:2px 0 0}input[ty
 .chip{flex:none;border:1px solid #D1D5DB;background:#fff;color:var(--t);border-radius:14px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
 .chip.on{background:var(--b);border-color:var(--b);color:#fff;font-weight:600}
 .sig{position:fixed;left:8px;bottom:4px;font-family:"Dancing Script",cursive;font-size:13px;color:#9CA3AF;opacity:.4;pointer-events:none;z-index:1;user-select:none}
+
+header{background:#1E40AF;border-bottom:none;height:48px}
+header .logo{color:#fff}header .logo span{color:#fff}
+header .pf28{background:rgba(255,255,255,.18)}header .pf28 svg{stroke:#fff}
+nav{top:48px}
+.inv{border-top:1px solid var(--l);margin-top:8px;padding-top:8px}
