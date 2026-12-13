@@ -63,3 +63,10 @@ header .logo{color:#fff}header .logo span{color:#fff}
 header .pf28{background:rgba(255,255,255,.18)}header .pf28 svg{stroke:#fff}
 nav{top:48px}
 .inv{border-top:1px solid var(--l);margin-top:8px;padding-top:8px}
+
+nav{display:flex;justify-content:space-around;background:#fff;border-bottom:1px solid var(--l);overflow:visible}
+nav a{flex:1;display:flex;align-items:center;justify-content:center;position:relative;padding:9px 0 7px;color:#65676B;border-bottom:3px solid transparent;text-decoration:none;font-size:0}
+nav a svg{width:24px;height:24px;display:block}
+nav a:hover{background:#F2F3F5}
+nav a.on{color:var(--b);border-bottom-color:var(--b)}
+nav a[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:4px;left:50%;margin-left:6px;background:#DC2626;color:#fff;font-size:10px;font-weight:700;border-radius:9px;padding:0 5px;line-height:15px;min-width:15px;text-align:center}

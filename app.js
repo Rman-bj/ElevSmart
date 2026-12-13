@@ -17,7 +17,7 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__ip=e});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
 function shell(){
   $("#app").innerHTML=`<header><a class="logo" href="#/home"><img src="logo-mark.png" alt=""><span>ElevSmart</span></a><a class="pf28" href="#/profil/me" aria-label="Profil" title="Profil"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a></header>
-  <nav><a href="#/home" data-r="home">Accueil</a><a href="#/annonces" data-r="annonces">Annonces</a><a href="#/missing" data-r="missing">Corrections manquantes</a><a href="#/videos" data-r="videos">Vidéos de l'Admin</a>${isAdmin()?'<a href="#/admin" data-r="admin">Admin</a>':""}</nav>
+  <nav><a href="#/home" data-r="home" title="Accueil" aria-label="Accueil"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></a><a href="#/annonces" data-r="annonces" title="Annonces" aria-label="Annonces"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></a><a href="#/missing" data-r="missing" title="Corrections manquantes" aria-label="Corrections manquantes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><polyline points="8 12 11 15 16 9"/></svg></a><a href="#/videos" data-r="videos" title="Vidéos de l'Admin" aria-label="Vidéos de l'Admin"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><polygon points="10 9 15 12 10 15"/></svg></a>${isAdmin()?'<a href="#/admin" data-r="admin" title="Admin" aria-label="Admin"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></a>':""}</nav>
   <div id="ban"></div><main id="page"></main><div class="sig" aria-hidden="true">Rman</div><a class="fab" href="#/publish" title="Publier une épreuve" aria-label="Publier une épreuve">+</a>`;
 }
 function route(){
@@ -38,7 +38,7 @@ async function banner(){
   $("#ban").innerHTML=h;const o=$("#nok");if(o)o.onclick=()=>{deleteDoc(doc(db,"notices",state.user.uid)).catch(()=>{});o.parentElement.remove()};
 }
 let ua;
-function watchAlerts(){let first=true;ua?.();ua=onSnapshot(collection(db,"alerts"),s=>{const l=$("[data-r=admin]");if(l)l.textContent=s.size?`Admin 🔔${s.size}`:"Admin";
+function watchAlerts(){let first=true;ua?.();ua=onSnapshot(collection(db,"alerts"),s=>{const l=$("[data-r=admin]");if(l)l.dataset.n=s.size?String(s.size):"";
   if(first&&s.size)toast(`🔔 ${s.size} alerte(s) de sécurité`);else if(!first&&s.docChanges().some(c=>c.type==="added"))toast("🔔 Tentative suspecte : un compte vient d'être bloqué");first=false},()=>{})}
 onAuthStateChanged(auth,async u=>{
   if(window.__deleting)return;
